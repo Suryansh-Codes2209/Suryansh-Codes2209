@@ -23,7 +23,6 @@ jobs:
         uses: gautamkrishnar/blog-post-workflow@v1
         with:
           feed_list: "https://suryansh.work/rss.xml"
-          max_post_count: 4
-          template: "- [$title]($url) — <sub>$date</sub><br>"
-          date_format: "mmm d, yyyy"
+          max_post_count: 3
+          template: "$newline- [$title]($url)"
           commit_message: "chore: sync latest build logs"

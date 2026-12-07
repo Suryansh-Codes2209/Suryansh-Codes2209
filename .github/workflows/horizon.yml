@@ -1,0 +1,52 @@
+# Redraws assets/horizon-*.svg from my contribution
+# graph and commits them when they change. No third party action, no secret.
+#
+# Needs: Settings > Actions > General > Workflow permissions > Read and write.
+# Optional: a HORIZON_TOKEN secret (classic token, read:user) if the default
+# token ever returns fewer contributions than my profile shows.
+
+name: Horizon
+
+on:
+  schedule:
+    - cron: "10 1 * * *" # daily, 06:40 IST, after the blog sync
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/horizon.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: horizon
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Draw
+        env:
+          GH_TOKEN: ${{ secrets.HORIZON_TOKEN || github.token }}
+          GH_LOGIN: ${{ github.repository_owner }}
+        run: node scripts/horizon.mjs --only horizon
+
+      - name: Commit if the picture changed
+        run: |
+          if [ -z "$(git status --porcelain assets)" ]; then
+            echo "Nothing new to draw."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/horizon-*.svg
+          git commit -m "chore: redraw horizon"
+          git pull --rebase
+          git push
