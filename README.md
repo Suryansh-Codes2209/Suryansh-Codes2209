@@ -29,10 +29,9 @@ My name means ray of the sun. The picture above is my last year of work drawn as
 Lately I wrote
 
 <!-- BLOG-POST-LIST:START -->
-- [How to build a Claude Code plugin for your own workflow, step by step](https://suryansh.work/blog/build-claude-code-plugin-custom-workflow)
-- [Signal Boy: a zero-dependency WiFi survey tool you run with npx](https://suryansh.work/blog/signal-boy-npx-wifi-survey-tool-zero-dependencies)
-- [MCP servers vs agent skills: the payload is the integration](https://suryansh.work/blog/mcp-servers-vs-agent-skills-tool-payload-design)
-<!-- BLOG-POST-LIST:END -->
+- [How to build a Claude Code plugin for your own workflow](https://suryansh.work/blog/build-claude-code-plugin-custom-workflow)
+- [Signal Boy: a zero-dependency npx WiFi survey tool](https://suryansh.work/blog/signal-boy-npx-wifi-survey-tool-zero-dependencies)
+- [MCP servers vs agent skills: the payload is the integration](https://suryansh.work/blog/mcp-servers-vs-agent-skills-tool-payload-design)<!-- BLOG-POST-LIST:END -->
 
 <br>
 
